@@ -248,3 +248,83 @@ Asimismo, la evaluación de rendimiento, cobertura y modularidad complementa las
 Sin embargo, la cantidad de casos diseñados no garantiza por sí sola la ausencia de defectos. La calidad de la evaluación depende de la pertinencia de los escenarios, la precisión de las aserciones, la independencia de las pruebas y la conservación de evidencias reales.
 
 La trazabilidad entre requisitos, casos de prueba y atributos de calidad permitirá sustentar objetivamente el dictamen final de validación.
+
+## Registro de ejecución y resultados obtenidos
+
+- Fecha de ejecución: 5 de diciembre de 2026.
+- Responsable: Zaida Mejía.
+- Herramienta: Vitest 5.1.1.
+- Entorno: Windows, Node.js 22.21.0, npm 10.9.4 y Vite 7.3.8.
+- Evidencia: evidencias/pruebas-reejecucion.txt.
+- Incidencia asociada: INC-001, cerrada.
+
+### Resultados individuales
+
+| ID | Resultado real observado | Estado | Tiempo |
+| CP-01 | Tarea creada con identificador válido y estado pendiente. | Aprobado | 8 ms |
+| CP-02 | Tarea creada con descripción vacía. | Aprobado | 3 ms |
+| CP-03 | Identificadores diferentes para tareas con el mismo título. | Aprobado | 6 ms |
+| CP-04 | Listado de tareas obtenido correctamente. | Aprobado | 5 ms |
+| CP-05 | Tarea consultada mediante su identificador. | Aprobado | 5 ms |
+| CP-06 | Estados actualizados correctamente. | Aprobado | 7 ms |
+| CP-07 | Tarea eliminada y retirada del almacenamiento. | Aprobado | 9 ms |
+| CP-08 | Espacios innecesarios eliminados. | Aprobado | 4 ms |
+| CP-09 | Título vacío rechazado. | Aprobado | 6 ms |
+| CP-10 | Título compuesto por espacios rechazado. | Aprobado | 2 ms |
+| CP-11 | Título numérico rechazado. | Aprobado | 3 ms |
+| CP-12 | Título de un carácter aceptado. | Aprobado | 5 ms |
+| CP-13 | Título de 100 caracteres aceptado. | Aprobado | 4 ms |
+| CP-14 | Título de 101 caracteres rechazado sin modificar el almacenamiento. | Aprobado | 3 ms |
+| CP-15 | Descripción de 500 caracteres aceptada. | Aprobado | 4 ms |
+| CP-16 | Descripción de 501 caracteres rechazada. | Aprobado | 3 ms |
+| CP-17 | Descripción numérica rechazada. | Aprobado | 3 ms |
+| CP-18 | Estado no permitido rechazado. | Aprobado | 4 ms |
+| CP-19 | Estado de tipo incorrecto rechazado. | Aprobado | 4 ms |
+| CP-20 | Identificador vacío rechazado. | Aprobado | 2 ms |
+| CP-21 | Identificador numérico rechazado. | Aprobado | 2 ms |
+| CP-22 | Consulta de tarea inexistente controlada. | Aprobado | 2 ms |
+| CP-23 | Actualización de tarea inexistente rechazada. | Aprobado | 4 ms |
+| CP-24 | Eliminación de tarea inexistente rechazada. | Aprobado | 4 ms |
+| CP-25 | Información recuperada desde una nueva instancia. | Aprobado | 5 ms |
+| CP-26 | Archivo inexistente inicializado correctamente. | Aprobado | 7 ms |
+| CP-27 | JSON dañado detectado sin sobrescribir su contenido. | Aprobado | 5 ms |
+| CP-28 | Estructura JSON incompatible rechazada. | Aprobado | 4 ms |
+| CP-29 | Guardado de estructura inválida rechazado. | Aprobado | 6 ms |
+| CP-30 | Datos originales conservados ante entradas inválidas. | Aprobado | 5 ms |
+| CP-31 | Error de inicialización controlado. | Aprobado | 4 ms |
+| CP-32 | Error de escritura simulado controlado y datos conservados. | Aprobado | 8 ms |
+| CP-33 | Evaluación de rendimiento pendiente. | Pendiente | N/A |
+| CP-34 | Revisión formal de arquitectura pendiente de consolidación. | Pendiente | N/A |
+| CP-35 | Medición de cobertura pendiente. | Pendiente | N/A |
+| CP-36 | Instalación limpia y ejecución de pruebas satisfactorias. | Aprobado | N/A |
+
+### Resumen de ejecución automatizada
+
+- Archivos de prueba ejecutados: 3.
+- Casos automatizados planificados: 32.
+- Casos automatizados ejecutados: 32.
+- Casos automatizados aprobados: 32.
+- Casos automatizados fallidos: 0.
+- Casos automatizados bloqueados: 0.
+- Porcentaje de aprobación: 100 %.
+- Tasa de ejecución automatizada: 100 %.
+- Duración total reportada por Vitest: 387 ms.
+- Código de salida: 0.
+
+### Avance global de la evaluación
+
+Considerando los 36 casos definidos en la planificación original, se dispone de evidencia satisfactoria para 33 casos, incluyendo la comprobación técnica CP-36.
+
+Los casos CP-33, CP-34 y CP-35 permanecen pendientes de consolidación o ejecución formal.
+
+La tasa de ejecución global preliminar es de 91,67 %.
+
+### Observaciones
+
+La primera ejecución fue bloqueada por la incidencia INC-001, relacionada con la ausencia de Vite. Después de aplicar la acción correctiva, todos los casos automatizados fueron ejecutados satisfactoriamente.
+
+Las pruebas utilizaron archivos y directorios temporales independientes, evitando modificaciones sobre el almacenamiento original del producto.
+
+Los tiempos individuales corresponden a la duración reportada por Vitest y no sustituyen la evaluación específica de rendimiento establecida en CP-33.
+
+Los resultados favorables constituyen evidencia de cumplimiento de los requisitos evaluados, pero no representan todavía la decisión definitiva de aceptación del producto.
