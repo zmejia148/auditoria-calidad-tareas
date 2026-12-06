@@ -243,4 +243,60 @@ describe('Repositorio JSON - Persistencia y recuperación', () => {
 
         expect(archivosTemporales).toHaveLength(0);
     });
+        test('PC-01: Controlar un fallo previo a la creacion del archivo temporal', () => {
+
+        const gestor = new GestorTareas(repositorio);
+
+        const tarea = gestor.crearTarea(
+            'Tarea original',
+            'Informacion que debe conservarse'
+        );
+
+        const contenidoAnterior = fs.readFileSync(
+            rutaArchivo,
+            'utf8'
+        );
+
+        const simulacion = vi.spyOn(
+            fs,
+            'writeFileSync'
+        ).mockImplementation(() => {
+            throw new Error(
+                'Fallo simulado antes de crear el archivo temporal'
+            );
+        });
+
+        try {
+
+            expect(() =>
+                gestor.crearTarea('Nueva tarea')
+            ).toThrow(
+                'Error al guardar el almacenamiento: Fallo simulado antes de crear el archivo temporal'
+            );
+
+            expect(simulacion).toHaveBeenCalledTimes(1);
+
+        } finally {
+
+            simulacion.mockRestore();
+
+        }
+
+        expect(
+            fs.readFileSync(rutaArchivo, 'utf8')
+        ).toBe(contenidoAnterior);
+
+        expect(
+            repositorio.obtenerTodas()
+        ).toEqual([tarea]);
+
+        const archivosTemporales = fs.readdirSync(
+            directorioTemporal
+        ).filter(
+            archivo => archivo.endsWith('.tmp')
+        );
+
+        expect(archivosTemporales).toHaveLength(0);
+
+    });
 });

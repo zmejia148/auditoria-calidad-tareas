@@ -328,3 +328,277 @@ Las pruebas utilizaron archivos y directorios temporales independientes, evitand
 Los tiempos individuales corresponden a la duración reportada por Vitest y no sustituyen la evaluación específica de rendimiento establecida en CP-33.
 
 Los resultados favorables constituyen evidencia de cumplimiento de los requisitos evaluados, pero no representan todavía la decisión definitiva de aceptación del producto.
+
+## Ampliación de la evaluación mediante pruebas complementarias
+
+### 1. Justificación
+
+Durante la medición inicial de cobertura de código se obtuvo un resultado global del 100 % en sentencias, funciones y líneas, mientras que la cobertura de ramas alcanzó el 96,87 %.
+
+El análisis individual de los módulos permitió identificar que repositorioJSON.js presentaba una cobertura de ramas del 88,88 %, correspondiente a ocho de nueve ramas evaluadas.
+
+La rama pendiente se encontraba en la línea 78, dentro del mecanismo de manejo de errores del almacenamiento. Esta condición verifica la existencia de un archivo temporal antes de intentar eliminarlo.
+
+Aunque los resultados globales cumplían los criterios de aceptación definidos inicialmente, se decidió ampliar la evaluación para comprobar el comportamiento del sistema ante un fallo de escritura ocurrido antes de la creación del archivo temporal.
+
+### 2. Especificación de la prueba complementaria PC-01
+
+| Elemento | Descripción |
+| Identificador | PC-01 |
+| Nombre | Controlar un fallo previo a la creación del archivo temporal. |
+| Requisitos asociados | RF-07, RNF-02 y RNF-05. |
+| Atributos de calidad | Fiabilidad y mantenibilidad. |
+| Tipo de prueba | Negativa y manejo de excepciones. |
+| Técnica | Simulación de errores mediante mocks. |
+| Prioridad | Alta. |
+| Archivo de prueba | tests/repositorioJSON.test.js. |
+| Precondición | Existencia de una tarea válida almacenada en un archivo JSON temporal de pruebas. |
+| Entrada | Simulación de un fallo en fs.writeFileSync antes de crear el archivo temporal. |
+| Resultado esperado | Generación de un error controlado, conservación de los datos originales y ausencia de archivos temporales residuales. |
+| Resultado real | El sistema generó la excepción esperada, conservó la información original y no dejó archivos temporales residuales. |
+| Estado | Aprobado. |
+| Tiempo de ejecución individual | 14 ms. |
+| Evidencia | evidencias/prueba-complementaria.txt. |
+
+### 3. Procedimiento de ejecución
+
+1. Crear un repositorio JSON independiente para las pruebas.
+2. Registrar una tarea válida.
+3. Conservar una copia del contenido original del almacenamiento.
+4. Simular un fallo en la función fs.writeFileSync mediante vi.spyOn.
+5. Intentar registrar una nueva tarea.
+6. Comprobar que el sistema genera la excepción esperada.
+7. Restablecer el funcionamiento original de la función simulada.
+8. Comparar el contenido del archivo con su estado anterior.
+9. Verificar que la tarea original permanece almacenada.
+10. Comprobar que no existen archivos temporales residuales.
+
+### 4. Resultado de la ejecución individual
+
+La prueba complementaria PC-01 fue ejecutada satisfactoriamente mediante Vitest 5.1.1.
+
+Se obtuvo una prueba aprobada, mientras que las 32 pruebas originales fueron omitidas intencionalmente mediante el filtro de ejecución.
+
+La ejecución individual finalizó con código de salida 0.
+
+### 5. Resultado de la ejecución global
+
+Después de incorporar la prueba complementaria, se ejecutó nuevamente el conjunto completo de pruebas automatizadas con cobertura habilitada.
+
+| Archivo | Pruebas ejecutadas | Aprobadas | Fallidas |
+| gestorTareas.test.js | 17 | 17 | 0 |
+| validaciones.test.js | 9 | 9 | 0 |
+| repositorioJSON.test.js | 7 | 7 | 0 |
+| Total | 33 | 33 | 0 |
+
+Se obtuvo un porcentaje de aprobación del 100 %.
+
+### 6. Consolidación del caso CP-35
+
+| Métrica | Criterio de aceptación | Resultado inicial | Resultado final | Decisión |
+| Sentencias | ≥ 90 % | 100 % | 100 % | Cumple |
+| Ramas | ≥ 90 % | 96,87 % | 100 % | Cumple |
+| Funciones | ≥ 90 % | 100 % | 100 % | Cumple |
+| Líneas | ≥ 90 % | 100 % | 100 % | Cumple |
+
+Resultado definitivo de CP-35: Aprobado.
+
+Requisito RNF-05: Cumplido.
+
+### 7. Evidencias asociadas
+
+- evidencias/cobertura-inicial.txt.
+- evidencias/cobertura-resumen-inicial.json.
+- evidencias/prueba-complementaria.txt.
+- evidencias/cobertura-final.txt.
+- evidencias/cobertura-resumen-final.json.
+
+### 8. Control de la planificación
+
+Se conservaron los 36 casos definidos originalmente, incorporando PC-01 como una prueba complementaria derivada del análisis de cobertura.
+
+El conjunto actualizado comprende 33 pruebas automatizadas y cuatro comprobaciones técnicas, para un total de 37 casos de evaluación.
+
+La ampliación no modificó los criterios de aceptación originales ni requirió cambios en los módulos funcionales del producto.
+
+### 9. Reflexión crítica
+
+El análisis de cobertura permitió identificar una oportunidad de mejora que no era evidente al considerar únicamente el porcentaje de pruebas aprobadas.
+
+La incorporación de una prueba complementaria fortaleció la evaluación de los mecanismos de recuperación y conservación de información ante fallos de almacenamiento.
+
+Esta actividad demuestra que las métricas de cobertura pueden orientar la selección de nuevos escenarios de prueba y contribuir a una evaluación más profunda de la calidad del software.
+
+Sin embargo, alcanzar el 100 % de cobertura no garantiza que el producto esté completamente libre de defectos, puesto que pueden existir combinaciones de entradas, condiciones ambientales y escenarios operativos que no hayan sido considerados durante la evaluación.
+
+## Consolidación de la prueba de rendimiento CP-33
+
+### 1. Identificación
+
+- Identificador: CP-33.
+- Requisito asociado: RNF-03.
+- Atributo de calidad: eficiencia de desempeño.
+- Fecha de ejecución: 5 de diciembre de 2026.
+- Responsable: Zaida Mejía.
+- Archivo de prueba: tests/rendimiento.js.
+- Comando de ejecución: npm run performance.
+- Evidencia: evidencias/rendimiento.txt.
+
+### 2. Entorno de ejecución
+
+| Componente | Característica |
+| Sistema operativo | Windows |
+| Arquitectura | x64 |
+| Procesador | AMD Ryzen 7 5700G with Radeon Graphics |
+| Procesadores lógicos | 16 |
+| Memoria RAM reportada | 15,30 GB |
+| Node.js | 22.21.0 |
+| Herramienta de medición | performance.now() |
+
+### 3. Configuración de la prueba
+
+La evaluación consistió en almacenar 100 tareas válidas en un repositorio JSON independiente y ejecutar 30 consultas consecutivas para medir el tiempo de respuesta de la operación consultarTareas().
+
+Antes de realizar las mediciones se ejecutaron cinco consultas de calentamiento, las cuales no fueron consideradas en los resultados estadísticos.
+
+La preparación de los datos y la impresión de los resultados quedaron fuera del intervalo de medición de cada consulta.
+
+### 4. Criterio de aceptación
+
+El tiempo promedio de consulta de las 100 tareas almacenadas debe ser inferior a 100 milisegundos, conforme al requisito RNF-03 definido durante la planificación.
+
+Adicionalmente, se verificó que las consultas conservaran la integridad de la información y que se completaran las 30 mediciones previstas.
+
+### 5. Resultados obtenidos
+
+| Métrica | Resultado |
+| Tareas consultadas | 100 |
+| Mediciones realizadas | 30 |
+| Tiempo mínimo | 0,427400 ms |
+| Tiempo máximo | 0,901500 ms |
+| Tiempo promedio | 0,587917 ms |
+| Mediana | 0,585800 ms |
+| Desviación estándar | 0,110839 ms |
+| Límite de aceptación | 100 ms |
+| Margen respecto al límite | 99,412083 ms |
+| Integridad de datos | Conservada |
+| Código de salida | 0 |
+
+### 6. Resultado real y decisión
+
+El gestor de tareas ejecutó correctamente las 30 consultas planificadas y obtuvo un tiempo promedio de respuesta de 0,587917 milisegundos.
+
+Este resultado se encuentra aproximadamente un 99,41 % por debajo del límite máximo establecido.
+
+La comparación del contenido del archivo JSON antes y después de las consultas confirmó que la información almacenada no fue modificada.
+
+Asimismo, el directorio temporal utilizado durante la evaluación fue eliminado correctamente y el archivo original data/tareas.json conservó su contenido inicial.
+
+Resultado del caso CP-33: Aprobado.
+
+Estado del requisito RNF-03: Cumplido.
+
+### 7. Limitaciones
+
+Los resultados corresponden a un entorno local, con un volumen de 100 tareas y consultas secuenciales.
+
+No se evaluaron escenarios de concurrencia, grandes volúmenes de información, acceso remoto ni condiciones de saturación del sistema.
+
+Por tanto, los resultados no deben generalizarse a escenarios operativos diferentes de los definidos en la planificación.
+
+### 8. Reflexión crítica
+
+La evaluación de rendimiento permitió comprobar objetivamente que el gestor de tareas cumple el criterio de eficiencia de desempeño establecido antes de la ejecución de las pruebas.
+
+El uso de múltiples mediciones y estadísticas descriptivas permitió obtener una valoración más representativa que una única ejecución.
+
+La conservación de la integridad de los datos también evidenció que la operación de consulta no introdujo modificaciones no deseadas en el almacenamiento.
+
+Sin embargo, la arquitectura basada en archivos JSON podría presentar limitaciones al incrementar significativamente el volumen de información o incorporar múltiples usuarios concurrentes. Por ello, se recomienda ampliar las pruebas de rendimiento en futuras versiones del producto.
+
+## Consolidación de la revisión de arquitectura CP-34
+
+### 1. Identificación
+
+- Identificador: CP-34.
+- Requisito asociado: RNF-04.
+- Atributo de calidad: mantenibilidad.
+- Técnica: revisión estática del código fuente y documentación.
+- Responsable: Zaida Mejía.
+- Fecha de ejecución: 5 de diciembre de 2026.
+- Evidencia: evidencias/revision-arquitectura.txt.
+
+### 2. Objetivo
+
+Comprobar que el gestor de tareas presenta una arquitectura modular, con responsabilidades diferenciadas para la lógica de negocio, la validación de entradas y la persistencia de información, facilitando su mantenimiento y evaluación independiente.
+
+### 3. Lista de comprobación arquitectónica
+
+| ID | Criterio | Evidencia observada | Resultado |
+| ARQ-01 | Existencia de tres módulos diferenciados. | Se identificaron tres archivos JavaScript en src/. | Cumple |
+| ARQ-02 | Separación de la lógica de negocio. | GestorTareas implementa las operaciones CRUD. | Cumple |
+| ARQ-03 | Centralización de las validaciones. | validaciones.js contiene las reglas de título, descripción, estado e identificador. | Cumple |
+| ARQ-04 | Separación de la persistencia. | RepositorioJSON administra la inicialización, lectura y escritura de archivos. | Cumple |
+| ARQ-05 | Inyección de dependencias. | El constructor de GestorTareas permite recibir un repositorio externo. | Cumple |
+| ARQ-06 | Manejo controlado de excepciones. | Se utilizan excepciones y mensajes descriptivos ante entradas inválidas y errores de almacenamiento. | Cumple |
+| ARQ-07 | Sintaxis válida. | Los tres módulos finalizaron node --check con código de salida 0. | Cumple |
+| ARQ-08 | Correspondencia entre diseño e implementación. | La estructura del código coincide con los componentes descritos en docs/arquitectura.md. | Cumple |
+
+### 4. Resultados
+
+Se verificó la existencia de los tres módulos previstos en la arquitectura del producto. Todos superaron la comprobación de sintaxis y presentan responsabilidades diferenciadas.
+
+La revisión confirmó que el gestor delega las validaciones y las operaciones de persistencia en componentes especializados, evitando concentrar todas las responsabilidades en un único archivo.
+
+La posibilidad de inyectar un repositorio independiente facilita la ejecución de pruebas automatizadas sin modificar el almacenamiento original.
+
+Criterios de arquitectura cumplidos: 8 de 8.
+
+Porcentaje de cumplimiento: 100 %.
+
+Resultado del caso CP-34: Aprobado.
+
+Estado del requisito RNF-04: Cumplido.
+
+### 5. Limitaciones
+
+La revisión arquitectónica no constituye una certificación formal del producto ni garantiza que la arquitectura sea adecuada para cualquier escenario de producción.
+
+El almacenamiento mediante archivos JSON presenta limitaciones relacionadas con el acceso concurrente, la escalabilidad, la recuperación avanzada y la validación exhaustiva de registros persistidos.
+
+La evaluación fue realizada dentro del alcance académico definido y sin una revisión independiente por parte de otro evaluador.
+
+### 6. Reflexión crítica
+
+La revisión estática permitió complementar los resultados de las pruebas dinámicas mediante el análisis de la organización interna del producto.
+
+La separación de responsabilidades y la inyección de dependencias contribuyeron a facilitar la evaluación de escenarios normales, negativos y de recuperación.
+
+Sin embargo, la mantenibilidad debe evaluarse de manera continua, considerando tanto la estructura del código como su capacidad de adaptación a nuevos requisitos y condiciones operativas.
+
+---
+
+## Consolidación global de los casos de evaluación
+
+| Categoría | Planificados | Ejecutados | Aprobados | Fallidos |
+| Pruebas automatizadas originales | 32 | 32 | 32 | 0 |
+| Comprobaciones técnicas originales | 4 | 4 | 4 | 0 |
+| Total de la planificación original | 36 | 36 | 36 | 0 |
+| Prueba complementaria PC-01 | 1 | 1 | 1 | 0 |
+| Total actualizado | 37 | 37 | 37 | 0 |
+
+Tasa de ejecución final: 100 %.
+
+Tasa de aprobación final: 100 %.
+
+Casos pendientes: 0.
+
+Casos bloqueados al cierre: 0.
+
+Defectos críticos o altos abiertos: 0.
+
+La incidencia inicial de dependencias INC-001 fue corregida y cerrada mediante la instalación explícita de Vite y la posterior ejecución satisfactoria de las pruebas.
+
+Los resultados corresponden al estado final de los casos de evaluación y no a la suma de todas las ejecuciones históricas.
+
+La totalidad de los casos planificados y complementarios cuenta con resultados favorables dentro del alcance establecido.

@@ -55,3 +55,70 @@ Los riesgos residuales serán documentados en la Fase D y considerados para la e
 La identificación temprana de riesgos permite orientar las actividades de verificación y validación hacia los aspectos que podrían generar mayores consecuencias para los usuarios. En este proyecto, la pérdida de información, la corrupción del almacenamiento y la aceptación de datos inválidos representan riesgos prioritarios, debido a que pueden comprometer la integridad y confiabilidad del sistema.
 
 La evaluación de riesgos no debe considerarse una actividad aislada, sino un proceso continuo que debe actualizarse conforme se obtengan evidencias durante el desarrollo y la ejecución de pruebas.
+
+## Evaluación de riesgos residuales
+
+### 1. Objetivo
+
+Determinar los riesgos que permanecen después de la implementación de controles y la ejecución de las pruebas del gestor de tareas.
+
+La valoración residual se realiza cualitativamente, considerando las evidencias obtenidas y las limitaciones del alcance académico.
+
+### 2. Matriz de riesgos residuales
+
+| ID | Riesgo | Control aplicado y evidencia | Probabilidad residual | Impacto residual | Nivel residual |
+|---|---|---|---|---|---|
+| R-01 | Pérdida de información. | Persistencia JSON, escritura temporal y pruebas de conservación de datos. | Baja | Alto | Medio |
+| R-02 | Aceptación de entradas inválidas. | Validaciones centralizadas y pruebas negativas y de frontera. | Baja | Medio | Bajo |
+| R-03 | Corrupción del archivo JSON. | Detección de contenido inválido y conservación del archivo durante las operaciones evaluadas. | Baja | Alto | Medio |
+| R-04 | Actualización o eliminación incorrecta. | Identificadores únicos y pruebas de operaciones sobre tareas existentes e inexistentes. | Baja | Medio | Bajo |
+| R-05 | Degradación del rendimiento. | Evaluación de 100 tareas mediante 30 consultas medidas. | Media | Medio | Medio |
+| R-06 | Dificultad de mantenimiento. | Arquitectura modular, inyección de dependencias y cobertura del código. | Baja | Medio | Bajo |
+| R-07 | Problemas de dependencias. | Versiones exactas, package-lock.json, configuración npm y corrección de INC-001. | Media | Medio | Medio |
+| R-08 | Cobertura insuficiente de escenarios. | 33 pruebas automatizadas y cobertura del 100 % de los elementos contabilizados. | Baja | Medio | Bajo |
+
+### 3. Distribución de riesgos residuales
+
+| Nivel | Cantidad |
+|---|---:|
+| Alto | 0 |
+| Medio | 4 |
+| Bajo | 4 |
+| Total | 8 |
+
+La ausencia de riesgos residuales altos corresponde a la valoración cualitativa realizada para el alcance académico y no implica ausencia absoluta de riesgos.
+
+### 4. Acciones recomendadas
+
+| Prioridad | Riesgo asociado | Acción propuesta |
+|---|---|---|
+| Alta | R-01 y R-03 | Implementar copias de seguridad, recuperación controlada y validación individual de los registros JSON. |
+| Media | R-05 | Ampliar las pruebas a mayores volúmenes de información y escenarios concurrentes. |
+| Media | R-07 | Consolidar la integración continua y revisar periódicamente la compatibilidad y seguridad de las dependencias. |
+| Baja | R-02, R-04, R-06 y R-08 | Mantener las pruebas de regresión y ampliar los escenarios cuando se incorporen nuevas funcionalidades. |
+
+### 5. Riesgos y limitaciones adicionales
+
+El producto no incorpora mecanismos de autenticación, autorización, recuperación avanzada ni control de acceso concurrente.
+
+Estas características se encuentran fuera del alcance académico establecido, pero deberían evaluarse antes de considerar una implementación en un entorno de producción.
+
+Asimismo, la escritura mediante archivos temporales reduce determinados riesgos de almacenamiento, pero no garantiza la recuperación frente a interrupciones abruptas del proceso, fallos físicos del dispositivo o pérdida completa del archivo.
+
+La utilización de legacy-peer-deps permitió resolver la instalación, aunque puede ocultar incompatibilidades futuras entre dependencias. Por ello, se recomienda conservar las versiones exactas y revisar el árbol de dependencias ante cualquier actualización.
+
+### 6. Conclusión del análisis
+
+Los controles implementados y los resultados de las pruebas permiten reducir los riesgos identificados inicialmente dentro de las condiciones evaluadas.
+
+Los riesgos residuales de nivel medio requieren seguimiento y representan oportunidades de mejora, pero no constituyen por sí mismos defectos confirmados ni incumplimientos de los criterios de aceptación académicos.
+
+La decisión final de validación deberá considerar estas limitaciones y restringir la aceptación del producto al alcance definido.
+
+### 7. Reflexión crítica
+
+La gestión de riesgos permitió orientar las pruebas hacia escenarios que podían afectar la integridad de la información, la estabilidad del producto y la reproducibilidad de la evaluación.
+
+La aprobación de todos los casos no elimina la necesidad de identificar riesgos residuales, debido a que las pruebas se ejecutaron bajo condiciones específicas y no cubren todos los escenarios posibles.
+
+Por tanto, la valoración de calidad debe considerar tanto los resultados favorables como las incertidumbres que permanecen después de la evaluación.
