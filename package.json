@@ -1,20 +1,23 @@
 {
   "name": "auditoria-calidad-tareas",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Auditoria de calidad de un gestor de tareas mediante ISO/IEC 25010 e ISO/IEC/IEEE 29119",
   "scripts": {
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "performance": "node tests/rendimiento.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Zaida Mejia",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.1",
     "vite": "7.3.8",
     "vitest": "5.1.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "22.21.0"
   }
 }

@@ -1,0 +1,74 @@
+name: Auditoria de calidad del software
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluacion-calidad:
+
+    name: Pruebas y cobertura
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Obtener codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.21.0'
+          cache: 'npm'
+
+      - name: Verificar entorno
+        run: |
+          node --version
+          npm --version
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar sintaxis
+        run: |
+          node --check src/gestorTareas.js
+          node --check src/validaciones.js
+          node --check src/repositorioJSON.js
+
+      - name: Ejecutar pruebas automatizadas
+        run: |
+          set -o pipefail
+          npm test -- --reporter=verbose --no-color 2>&1 | tee evidencias/ci-pruebas.txt
+
+      - name: Evaluar cobertura
+        run: |
+          set -o pipefail
+          npm run coverage -- --no-color 2>&1 | tee evidencias/ci-cobertura.txt
+
+      - name: Ejecutar prueba de rendimiento
+        run: |
+          set -o pipefail
+          npm run performance 2>&1 | tee evidencias/ci-rendimiento.txt
+
+      - name: Publicar evidencias de evaluacion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-auditoria-calidad
+          path: |
+            evidencias/ci-*.txt
+            coverage/
+          retention-days: 30

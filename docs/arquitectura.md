@@ -1,4 +1,4 @@
-# Diseño y arquitectura del gestor de tareas
+﻿# Diseño y arquitectura del gestor de tareas
 
 ## 1. Diseño arquitectónico
 
@@ -9,6 +9,7 @@ La implementación se realiza mediante JavaScript, utilizando Node.js como entor
 ## 2. Componentes del sistema
 
 | Componente | Responsabilidad |
+|---|---|
 | gestorTareas.js | Implementar la lógica de negocio y las operaciones de creación, consulta, actualización y eliminación. |
 | validaciones.js | Centralizar las reglas de validación de entradas y estados permitidos. |
 | repositorioJSON.js | Gestionar la inicialización, lectura y escritura del almacenamiento persistente. |
@@ -29,6 +30,7 @@ flowchart TD
 Cada tarea contiene los siguientes atributos:
 
 | Atributo | Tipo | Descripción |
+|---|---|---|
 | id | String | Identificador generado mediante UUID. |
 | titulo | String | Nombre obligatorio de 1 a 100 caracteres. |
 | descripcion | String | Información complementaria de hasta 500 caracteres. |
