@@ -602,3 +602,122 @@ La incidencia inicial de dependencias INC-001 fue corregida y cerrada mediante l
 Los resultados corresponden al estado final de los casos de evaluación y no a la suma de todas las ejecuciones históricas.
 
 La totalidad de los casos planificados y complementarios cuenta con resultados favorables dentro del alcance establecido.
+
+
+## Prueba complementaria PC-02: Persistencia entre procesos independientes
+
+### Identificación del caso
+
+| Elemento | Descripción |
+| Identificador | PC-02 |
+| Nombre | Persistencia entre procesos independientes de Node.js |
+| Requisitos asociados | RF-06 y RNF-02 |
+| Atributo ISO/IEC 25010 | Fiabilidad |
+| Riesgo asociado | R-01: pérdida de información |
+| Tipo de prueba | Integración y persistencia |
+| Prioridad | Alta |
+| Método de ejecución | Script automatizado independiente |
+| Archivo | tests/persistencia-procesos.js |
+| Comando | npm run persistence |
+| Fecha de ejecución | 6 de diciembre de 2026 |
+| Hora local | 15:34:19 |
+| Responsable | Zaida Mejía |
+
+### Objetivo
+
+Comprobar que la información almacenada mediante el repositorio JSON permanece disponible después de finalizar completamente un proceso de Node.js e iniciar un segundo proceso independiente.
+
+Esta prueba complementa el caso CP-25, que verificó la persistencia mediante nuevas instancias del gestor y del repositorio dentro del mismo proceso.
+
+### Precondiciones
+
+- Node.js 22.21.0 instalado.
+- Módulos del gestor de tareas disponibles.
+- Archivo original data/tareas.json disponible.
+- Directorio temporal independiente para la ejecución.
+- Permisos de lectura y escritura en el directorio temporal.
+
+### Datos de entrada
+
+| Campo | Valor |
+| Título | Verificar persistencia |
+| Descripción | Informacion conservada entre procesos |
+| Estado inicial | pendiente |
+| Identificador | Generado automáticamente mediante UUID |
+
+### Procedimiento
+
+1. Crear un directorio temporal independiente del almacenamiento original.
+2. Registrar el contenido inicial del archivo data/tareas.json.
+3. Iniciar un primer proceso de Node.js.
+4. Crear una tarea con datos válidos.
+5. Registrar el identificador del proceso y los datos de la tarea.
+6. Finalizar completamente el primer proceso.
+7. Comprobar que la tarea permanece almacenada en el archivo JSON temporal.
+8. Iniciar un segundo proceso independiente de Node.js.
+9. Recuperar las tareas almacenadas.
+10. Comparar los datos recuperados con los datos originales.
+11. Verificar que el archivo persistente no fue modificado durante la consulta.
+12. Comprobar que los datos originales del proyecto permanecen sin cambios.
+13. Eliminar el directorio temporal y registrar el resultado.
+
+### Resultado esperado
+
+El segundo proceso debe recuperar exactamente la misma tarea creada por el primer proceso, conservando su identificador, título, descripción y estado.
+
+El archivo JSON original del proyecto debe permanecer sin modificaciones y la ejecución debe finalizar con código de salida 0.
+
+### Resultado real
+
+| Indicador | Resultado obtenido |
+| PID del primer proceso | 17092 |
+| PID del segundo proceso | 1964 |
+| Identificador de la tarea | ee9ba17b-d101-4363-bca7-8eae8d5979bb |
+| Identificador recuperado | Conservado |
+| Título recuperado | Conservado |
+| Descripción recuperada | Conservada |
+| Estado recuperado | Conservado |
+| Archivo persistente | Conservado |
+| Datos originales del proyecto | Sin cambios |
+| Directorio temporal | Eliminado |
+| Código de salida | 0 |
+| Resultado PC-02 | APROBADO |
+
+### Evidencia
+
+- tests/persistencia-procesos.js
+- evidencias/persistencia-procesos.txt
+- package.json
+
+### Interpretación
+
+La ejecución confirmó que la información permanece almacenada después de finalizar normalmente un proceso de Node.js y recuperarse desde un proceso independiente.
+
+Los resultados fortalecen la evidencia de cumplimiento de RF-06 y RNF-02, particularmente respecto a la persistencia de información entre procesos.
+
+No se evaluaron interrupciones abruptas, fallos físicos del almacenamiento ni pérdida de energía.
+
+### Estado final
+
+**APROBADO.**
+
+## Consolidación definitiva de casos de evaluación
+
+| Indicador | Cantidad |
+| Casos originales | 36 |
+| Casos complementarios | 2 |
+| Total de casos de evaluación | 38 |
+| Pruebas automatizadas mediante Vitest | 33 |
+| Comprobaciones técnicas adicionales | 5 |
+| Casos ejecutados | 38 |
+| Casos aprobados | 38 |
+| Casos fallidos en la evaluación final | 0 |
+| Casos bloqueados en la evaluación final | 0 |
+| Tasa de ejecución | 100 % |
+| Tasa de aprobación | 100 % |
+
+La incorporación de PC-02 no modifica el número de pruebas ejecutadas mediante Vitest, debido a que corresponde a un script automatizado independiente.
+
+Las cinco comprobaciones técnicas adicionales corresponden a CP-33, CP-34, CP-35, CP-36 y PC-02.
+
+Este registro actualiza la consolidación anterior de 37 casos, conservándola como parte del historial de evaluación.

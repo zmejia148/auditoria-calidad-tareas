@@ -122,3 +122,24 @@ La gestión de riesgos permitió orientar las pruebas hacia escenarios que podí
 La aprobación de todos los casos no elimina la necesidad de identificar riesgos residuales, debido a que las pruebas se ejecutaron bajo condiciones específicas y no cubren todos los escenarios posibles.
 
 Por tanto, la valoración de calidad debe considerar tanto los resultados favorables como las incertidumbres que permanecen después de la evaluación.
+
+
+## Reevaluación del riesgo de persistencia
+
+Fecha: 6 de diciembre de 2026.
+
+La ejecución de la prueba complementaria PC-02 permitió fortalecer el tratamiento del riesgo R-01, relacionado con la pérdida de información.
+
+Se comprobó que una tarea creada mediante un proceso de Node.js permanece almacenada después de su finalización normal y puede recuperarse mediante un segundo proceso independiente.
+
+La prueba verificó la conservación del identificador, título, descripción y estado, así como la integridad del archivo persistente y del almacenamiento original del proyecto.
+
+Resultado: APROBADO.
+
+Evidencia: evidencias/persistencia-procesos.txt.
+
+El riesgo asociado a la persistencia entre procesos se encuentra mitigado dentro del escenario evaluado.
+
+Sin embargo, permanecen riesgos residuales relacionados con interrupciones abruptas, corrupción física del almacenamiento, ausencia de copias de seguridad automáticas y acceso concurrente.
+
+La mitigación obtenida no implica la eliminación absoluta del riesgo de pérdida de información.

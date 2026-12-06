@@ -1,0 +1,26 @@
+
+> auditoria-calidad-tareas@1.0.0 coverage
+> vitest run --coverage --no-color
+
+
+ RUN  v5.1.1 /home/runner/work/auditoria-calidad-tareas/auditoria-calidad-tareas
+      Coverage enabled with v8
+
+ ✓ tests/gestorTareas.test.js (17 tests) 31ms
+ ✓ tests/repositorioJSON.test.js (7 tests) 20ms
+ ✓ tests/validaciones.test.js (9 tests) 20ms
+
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  01:02:10
+   Duration  280ms (tests 35%, import 30%, worker 28%, transform 7%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |      100 |     100 |     100 |                   
+ gestorTareas.js   |     100 |      100 |     100 |     100 |                   
+ ...sitorioJSON.js |     100 |      100 |     100 |     100 |                   
+ validaciones.js   |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

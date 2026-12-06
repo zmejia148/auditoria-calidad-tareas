@@ -411,3 +411,127 @@ La incidencia de dependencias también evidenció la importancia de conservar lo
 La aplicación de los atributos de ISO/IEC 25010 y de los principios de documentación de pruebas de ISO/IEC/IEEE 29119 permitió organizar la evaluación mediante requisitos, criterios, casos, evidencias y decisiones trazables.
 
 Finalmente, se reconoce que los resultados favorables no equivalen a una garantía absoluta de calidad. La aceptación debe limitarse al contexto evaluado y complementarse con nuevas pruebas cuando cambien los requisitos, el entorno o las condiciones de operación.
+
+## Evaluación complementaria mediante integración continua
+
+## Evaluación complementaria mediante integración continua
+
+Como parte de la validación del producto se ejecutó un flujo automatizado mediante GitHub Actions en un entorno Linux independiente del equipo local de desarrollo.
+
+La ejecución correspondiente al commit cfa8f4b finalizó satisfactoriamente en 18 segundos y generó un artefacto con los resultados de evaluación.
+
+### Comparación de métricas
+
+| Indicador | Windows local | GitHub Actions |
+| Pruebas aprobadas | 33/33 | 33/33 |
+| Tasa de aprobación | 100 % | 100 % |
+| Cobertura de sentencias | 100 % | 100 % |
+| Cobertura de ramas | 100 % | 100 % |
+| Cobertura de funciones | 100 % | 100 % |
+| Cobertura de líneas | 100 % | 100 % |
+| Tiempo mínimo de consulta | 0,427400 ms | 0,097594 ms |
+| Tiempo máximo de consulta | 0,901500 ms | 0,244460 ms |
+| Tiempo promedio de consulta | 0,587917 ms | 0,108796 ms |
+| Mediana | 0,585800 ms | 0,101481 ms |
+| Desviación estándar | 0,110839 ms | 0,026173 ms |
+| Integridad de datos | Conservada | Conservada |
+| Resultado de rendimiento | Aprobado | Aprobado |
+
+### Interpretación de resultados
+
+Los resultados obtenidos mediante integración continua confirman la reproducibilidad de las pruebas automatizadas y el cumplimiento de los umbrales de cobertura y rendimiento.
+
+La reducción del tiempo promedio de consulta observada en el entorno remoto fue aproximadamente del 81,49 % respecto al entorno local.
+
+Esta diferencia no debe generalizarse, debido a las distintas condiciones de hardware, almacenamiento y ejecución.
+
+La evaluación remota constituye una comprobación complementaria de los casos previamente definidos. Por esta razón, las 33 pruebas reejecutadas no se contabilizan como nuevos casos de prueba.
+
+El total consolidado permanece en 37 casos de evaluación, correspondientes a los 36 casos originales y una prueba complementaria.
+
+### Evidencias adicionales
+
+- evidencias/ci/ci-pruebas.txt
+- evidencias/ci/ci-cobertura.txt
+- evidencias/ci/ci-rendimiento.txt
+- evidencias/ci/cobertura-resumen-ci.json
+- docs/integracion-continua.md
+
+La ejecución remota fortalece la evidencia disponible para la decisión final de validación, sin modificar los criterios de aceptación establecidos inicialmente.
+
+
+## Evaluación complementaria de persistencia entre procesos
+
+### Identificación
+
+El 6 de diciembre de 2026 se ejecutó la prueba complementaria PC-02 para fortalecer la evidencia de cumplimiento del requisito RF-06, relacionado con la persistencia de información después de reiniciar el proceso de ejecución.
+
+La comprobación se realizó mediante un script independiente de Node.js, utilizando un directorio temporal y dos procesos consecutivos.
+
+### Resultados obtenidos
+
+| Indicador | Resultado |
+| Procesos independientes ejecutados | 2 |
+| Procesos finalizados correctamente | 2 |
+| PID del proceso de creación | 17092 |
+| PID del proceso de recuperación | 1964 |
+| Tareas creadas | 1 |
+| Tareas recuperadas correctamente | 1 |
+| Integridad de los datos recuperados | Conservada |
+| Integridad del almacenamiento original | Conservada |
+| Código de salida | 0 |
+| Resultado PC-02 | Aprobado |
+
+### Métrica de recuperación de información
+
+La tasa de recuperación se calcula mediante la relación entre la cantidad de tareas recuperadas correctamente y la cantidad de tareas almacenadas durante el escenario evaluado.
+
+Tasa de recuperación = (Tareas recuperadas correctamente / Tareas almacenadas) × 100
+
+Tasa de recuperación = (1 / 1) × 100 = 100 %
+
+El resultado corresponde exclusivamente al escenario de persistencia evaluado y no representa una garantía general de recuperación ante cualquier tipo de fallo.
+
+### Consolidación definitiva de indicadores
+
+| Indicador | Resultado final |
+| Casos originales | 36 |
+| Casos complementarios | 2 |
+| Total de casos evaluados | 38 |
+| Casos aprobados | 38 |
+| Casos fallidos en la evaluación final | 0 |
+| Tasa de ejecución | 100 % |
+| Tasa de aprobación | 100 % |
+| Pruebas automatizadas mediante Vitest | 33 |
+| Comprobaciones técnicas adicionales | 5 |
+| Cobertura de sentencias | 100 % |
+| Cobertura de ramas | 100 % |
+| Cobertura de funciones | 100 % |
+| Cobertura de líneas | 100 % |
+| Tiempo promedio de consulta local | 0,587917 ms |
+| Tiempo promedio de consulta remoto | 0,108796 ms |
+| Incidencias corregidas | 1 |
+| Incidencias abiertas registradas | 0 |
+| Defectos críticos abiertos registrados | 0 |
+| Persistencia entre procesos | Verificada localmente |
+
+### Interpretación crítica
+
+La prueba complementaria PC-02 permitió resolver la limitación identificada durante la revisión inicial del informe de validación.
+
+Mientras que CP-25 comprobó la recuperación de información mediante nuevas instancias, PC-02 proporcionó evidencia de conservación de datos después de finalizar completamente un proceso e iniciar otro.
+
+La comprobación fortalece la evaluación de fiabilidad del producto y permite respaldar el requisito de persistencia dentro de las condiciones establecidas.
+
+La prueba se ejecutó localmente en Windows. La ejecución remota inicial de GitHub Actions no incluye PC-02, debido a que esta comprobación fue incorporada posteriormente.
+
+Los resultados no demuestran recuperación ante interrupciones abruptas, fallos físicos del almacenamiento o pérdida de energía.
+
+### Evidencias
+
+- tests/persistencia-procesos.js
+- evidencias/persistencia-procesos.txt
+- docs/casos-prueba.md
+- package.json
+
+La consolidación definitiva asciende a 38 casos aprobados de 38 ejecutados, manteniendo los criterios de aceptación establecidos antes de la evaluación.

@@ -1,0 +1,68 @@
+
+> auditoria-calidad-tareas@1.0.0 performance
+> node tests/rendimiento.js
+
+========================================
+PRUEBA DE RENDIMIENTO - CP-33
+========================================
+Fecha: 2026-12-06T01:02:10.631Z
+Node.js: v22.21.0
+Sistema operativo: linux
+Arquitectura: x64
+Procesador: AMD EPYC 7763 64-Core Processor
+Procesadores logicos: 4
+Memoria RAM: 15.61 GB
+
+CONFIGURACION DE LA PRUEBA
+Tareas almacenadas: 100
+Repeticiones: 30
+Consultas de calentamiento: 5
+Limite de aceptacion: 100 ms
+
+RESULTADOS INDIVIDUALES
+Repeticion 01: 0.113625 ms
+Repeticion 02: 0.102332 ms
+Repeticion 03: 0.120076 ms
+Repeticion 04: 0.106250 ms
+Repeticion 05: 0.101251 ms
+Repeticion 06: 0.100109 ms
+Repeticion 07: 0.099347 ms
+Repeticion 08: 0.097944 ms
+Repeticion 09: 0.097594 ms
+Repeticion 10: 0.098004 ms
+Repeticion 11: 0.117261 ms
+Repeticion 12: 0.099928 ms
+Repeticion 13: 0.099417 ms
+Repeticion 14: 0.098566 ms
+Repeticion 15: 0.101711 ms
+Repeticion 16: 0.099066 ms
+Repeticion 17: 0.102834 ms
+Repeticion 18: 0.097744 ms
+Repeticion 19: 0.123512 ms
+Repeticion 20: 0.101201 ms
+Repeticion 21: 0.244460 ms
+Repeticion 22: 0.104567 ms
+Repeticion 23: 0.102373 ms
+Repeticion 24: 0.104527 ms
+Repeticion 25: 0.117922 ms
+Repeticion 26: 0.107152 ms
+Repeticion 27: 0.100168 ms
+Repeticion 28: 0.098525 ms
+Repeticion 29: 0.107723 ms
+Repeticion 30: 0.098706 ms
+
+========================================
+RESUMEN DE RESULTADOS
+========================================
+Tareas consultadas: 100
+Mediciones realizadas: 30
+Tiempo minimo: 0.097594 ms
+Tiempo maximo: 0.244460 ms
+Tiempo promedio: 0.108796 ms
+Mediana: 0.101481 ms
+Desviacion estandar: 0.026173 ms
+Integridad de datos: CONSERVADA
+Criterio de aceptacion: promedio inferior a 100 ms
+Resultado CP-33: APROBADO
+========================================
+Directorio temporal eliminado.

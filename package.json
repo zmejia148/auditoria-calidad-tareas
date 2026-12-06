@@ -5,7 +5,8 @@
   "scripts": {
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "performance": "node tests/rendimiento.js"
+    "performance": "node tests/rendimiento.js",
+    "persistence": "node tests/persistencia-procesos.js"
   },
   "keywords": [],
   "author": "Zaida Mejia",

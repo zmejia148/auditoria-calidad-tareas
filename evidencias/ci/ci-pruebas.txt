@@ -1,0 +1,46 @@
+
+> auditoria-calidad-tareas@1.0.0 test
+> vitest run --reporter=verbose --no-color
+
+
+ RUN  v5.1.1 /home/runner/work/auditoria-calidad-tareas/auditoria-calidad-tareas
+
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-09: Rechazar un título vacío 4ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-10: Rechazar un título con espacios 1ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-11: Rechazar un tipo de título incorrecto 1ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-12: Aceptar la longitud mínima del título 2ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-13: Aceptar la longitud máxima del título 1ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-14: Rechazar un título superior al límite 1ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-15: Aceptar una descripción de 500 caracteres 1ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-16: Rechazar una descripción superior al límite 1ms
+ ✓ tests/validaciones.test.js > Validaciones - Pruebas negativas y de frontera > CP-17: Rechazar un tipo de descripción incorrecto 1ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > CP-26: Inicializar un archivo inexistente 6ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > CP-27: Detectar JSON dañado sin sobrescribirlo 3ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > CP-28: Rechazar una estructura JSON incompatible 2ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > CP-29: Rechazar el guardado de una estructura inválida 2ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > CP-31: Controlar un error de inicialización 1ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > CP-32: Controlar un error de escritura y conservar los datos 5ms
+ ✓ tests/repositorioJSON.test.js > Repositorio JSON - Persistencia y recuperación > PC-01: Controlar un fallo previo a la creacion del archivo temporal 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-01: Crear una tarea válida 7ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-02: Crear una tarea sin descripción 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-03: Generar identificadores únicos 3ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-04: Consultar todas las tareas 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-05: Consultar una tarea individual 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-06: Actualizar el estado de una tarea 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-07: Eliminar una tarea existente 3ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-08: Normalizar espacios en los textos 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-18: Rechazar un estado no permitido 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-19: Rechazar un tipo de estado incorrecto 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-20: Rechazar un identificador vacío 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-21: Rechazar un identificador de tipo incorrecto 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-22: Consultar una tarea inexistente 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-23: Actualizar una tarea inexistente 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-24: Eliminar una tarea inexistente 1ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-25: Recuperar tareas desde una nueva instancia 2ms
+ ✓ tests/gestorTareas.test.js > Gestor de tareas - Pruebas funcionales > CP-30: Conservar los datos ante entradas inválidas 1ms
+
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  01:02:09
+   Duration  289ms (transform 40%, import 27%, tests 26%, worker 6%)
+

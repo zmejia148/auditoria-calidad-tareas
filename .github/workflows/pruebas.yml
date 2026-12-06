@@ -1,14 +1,13 @@
+
 name: Auditoria de calidad del software
 
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -16,15 +15,11 @@ permissions:
 
 jobs:
   evaluacion-calidad:
-
     name: Pruebas y cobertura
-
     runs-on: ubuntu-latest
-
     timeout-minutes: 10
 
     steps:
-
       - name: Obtener codigo del repositorio
         uses: actions/checkout@v4
 
@@ -47,6 +42,7 @@ jobs:
           node --check src/gestorTareas.js
           node --check src/validaciones.js
           node --check src/repositorioJSON.js
+          node --check tests/persistencia-procesos.js
 
       - name: Ejecutar pruebas automatizadas
         run: |
@@ -62,6 +58,11 @@ jobs:
         run: |
           set -o pipefail
           npm run performance 2>&1 | tee evidencias/ci-rendimiento.txt
+
+      - name: Verificar persistencia entre procesos
+        run: |
+          set -o pipefail
+          npm run persistence 2>&1 | tee evidencias/ci-persistencia.txt
 
       - name: Publicar evidencias de evaluacion
         if: always()

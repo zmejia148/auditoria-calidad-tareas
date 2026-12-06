@@ -126,3 +126,16 @@ Los resultados obtenidos satisfacen los criterios de aceptación definidos para 
 Se conserva la matriz original como evidencia de que los requisitos, métricas y criterios fueron establecidos antes de la ejecución de las pruebas.
 
 La presente consolidación registra los resultados observados y constituye un insumo para la decisión final de validación, sin modificar retroactivamente los criterios iniciales.
+
+
+## Actualización de trazabilidad mediante PC-02
+
+| Necesidad | Atributo de calidad | Requisito | Criterio de aceptación | Método de prueba | Evidencia | Decisión |
+| Conservar las tareas después de finalizar la aplicación | Fiabilidad | RF-06 | Recuperar la misma información después de finalizar un proceso e iniciar otro | Prueba de integración PC-02 mediante procesos independientes | evidencias/persistencia-procesos.txt | Cumple |
+| Preservar la integridad de la información | Fiabilidad | RNF-02 | Conservar los datos persistentes y evitar modificaciones en el almacenamiento original durante la prueba | Comparación automatizada de archivos y registros | evidencias/persistencia-procesos.txt | Cumple |
+
+La prueba complementaria PC-02 fortalece la evidencia asociada a MC-06 y a los criterios de conservación de información.
+
+Los resultados permiten respaldar el requisito de persistencia después de un cierre normal del proceso, sin modificar los requisitos ni los criterios de aceptación originales.
+
+Se mantienen como riesgos residuales las interrupciones abruptas, la ausencia de copias de seguridad automáticas y los posibles fallos físicos del almacenamiento.
