@@ -232,7 +232,7 @@ No se evaluaron interrupciones abruptas, fallos físicos del almacenamiento ni p
 
 **Resultado: satisfactorio dentro del alcance y los criterios de aceptación establecidos.**
 
-**Resultado: satisfactorio para los escenarios evaluados, con una limitación pendiente de verificación respecto al reinicio completo del proceso.**
+**Resultado: satisfactorio dentro del alcance y los criterios de aceptación establecidos. La persistencia entre procesos fue verificada mediante PC-02.**
 
 ### 10.3. Eficiencia de desempeño
 
@@ -273,7 +273,7 @@ La separación de responsabilidades y la automatización de pruebas proporcionan
 | Separación de responsabilidades | Tres módulos | Tres módulos | Cumple |
 | Instalación reproducible | npm ci exitoso | Código de salida 0 | Cumple |
 | Ejecución automatizada | npm test exitoso | 33/33 pruebas | Cumple |
-| Persistencia y recuperación | Conservación de datos | Verificada mediante nuevas instancias y fallos simulados | Cumplimiento parcial respecto al reinicio completo |
+| Persistencia y recuperación | Conservación de datos | Verificada mediante nuevas instancias, procesos independientes y fallos simulados | Cumple |
 | Trazabilidad | Requisitos vinculados con pruebas y evidencias | Matriz de calidad documentada | Cumple |
 
 La totalidad de los criterios de aceptación establecidos para el alcance académico cuenta con resultados favorables.
@@ -315,7 +315,7 @@ La ausencia de defectos abiertos registrados no implica que el producto esté co
 | Integridad de registros | Se valida la estructura general del arreglo, pero no todos los atributos de cada registro almacenado | Incorporar validación mediante esquemas |
 | Dependencias | Se utilizan versiones fijadas y una configuración especial de npm | Revisar periódicamente compatibilidad y actualizaciones |
 | Cobertura de escenarios | El 100 % de cobertura no incluye todas las combinaciones posibles | Ampliar pruebas según los riesgos |
-| Persistencia entre procesos | Se comprobó recuperación mediante nuevas instancias | Verificar el cierre y reinicio completo de Node.js |
+| Persistencia entre procesos | Verificada mediante PC-02 después de una finalización normal | Ampliar las pruebas a interrupciones abruptas y fallos físicos del almacenamiento |
 
 Los riesgos identificados deben considerarse al ampliar el alcance del sistema o utilizarlo en condiciones distintas de las evaluadas.
 
